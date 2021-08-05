@@ -10,7 +10,7 @@ class LowMachIncompressibleRule(Rule):
 
     @property
     def description(self) -> str:
-        return "Checks if Mach number is too high for incompressible flow assumption"
+        return "Verifica si el número de Mach supera el límite de flujo incompresible / Checks if Mach number is too high for incompressible flow assumption"
 
     @property
     def domain(self) -> str:
@@ -59,7 +59,7 @@ class AbsolutePressurePositivityRule(Rule):
 
     @property
     def description(self) -> str:
-        return "Checks if absolute pressure is >= 0"
+        return "Verifica que la presión absoluta sea >= 0 / Checks if absolute pressure is >= 0"
 
     def evaluate(self, ctx: Context, quantities: Dict[str, PhysQuantity]) -> RuleResult:
         for name, q in quantities.items():

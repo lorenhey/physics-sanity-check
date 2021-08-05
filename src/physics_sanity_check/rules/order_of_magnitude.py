@@ -12,7 +12,7 @@ class OrderOfMagnitudeRule(Rule):
 
     @property
     def description(self) -> str:
-        return "Checks values against known reference scales via log10 comparison"
+        return "Compara valores contra escalas de referencia mediante log10 / Checks values against known reference scales via log10 comparison"
 
     def evaluate(self, ctx: Context, quantities: Dict[str, PhysQuantity]) -> RuleResult:
         if not ctx.system:

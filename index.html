@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>physics-sanity-check — Validador de Plausibilidad Física y Órdenes de Magnitud</title>
+
+    <!-- Meta tags -->
+    <meta name="description" content="Validador computacional de plausibilidad física, verificación de órdenes de magnitud y pruebas metamórficas para cálculos de ingeniería y simulación. / Computational engine and interactive web laboratory for physical sanity, order-of-magnitude checks, and metamorphic testing.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- KaTeX CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- SITE HEADER -->
+    <header class="site-header">
+        <div class="header-top">
+            <div class="brand-wrapper">
+                <div class="brand-icon">
+                    <i class="fas fa-microscope"></i>
+                </div>
+                <div class="brand-title-group">
+                    <h1>physics-sanity-check <span class="version-tag">v2.1.0</span></h1>
+                    <div class="brand-subtitle" data-i18n="brandSubtitle">Validador de Plausibilidad Física, Órdenes de Magnitud y Metamorphic Testing</div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="lang-switch" role="group" aria-label="Idioma / Language">
+                    <button type="button" class="lang-btn active" data-lang="es" aria-pressed="true">ES</button>
+                    <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+                </div>
+                <a href="https://github.com/lorenhey/physics-sanity-check" target="_blank" class="btn-github">
+                    <i class="fab fa-github"></i> <span data-i18n="viewRepo">Ver Repositorio</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- NAV TABS -->
+        <nav class="nav-tabs-container">
+            <button class="nav-tab-btn active" data-tab="tab-auditor">
+                <i class="fas fa-clipboard-check"></i> <span data-i18n="tabAuditor">Auditor de Casos</span>
+            </button>
+            <button class="nav-tab-btn" data-tab="tab-metamorphic">
+                <i class="fas fa-vial"></i> <span data-i18n="tabMetamorphic">Metamorphic Lab</span>
+            </button>
+            <button class="nav-tab-btn" data-tab="tab-rules">
+                <i class="fas fa-balance-scale"></i> <span data-i18n="tabRules">Reglas y Principios</span>
+            </button>
+            <button class="nav-tab-btn" data-tab="tab-scales">
+                <i class="fas fa-ruler-combined"></i> <span data-i18n="tabScales">Escalas de Referencia</span>
+            </button>
+            <button class="nav-tab-btn" data-tab="tab-terminal">
+                <i class="fas fa-terminal"></i> <span data-i18n="tabTerminal">Terminal CLI</span>
+            </button>
+            <button class="nav-tab-btn" data-tab="tab-manifesto">
+                <i class="fas fa-book"></i> <span data-i18n="tabManifesto">Manifiesto Físico</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- MAIN APP CONTAINER -->
+    <main class="app-container">
+
+        <!-- ===============================================================
+             TAB 1: AUDITOR Y SANITY CHECKER
+             =============================================================== -->
+        <section id="tab-auditor" class="tab-panel active">
+            <div class="section-header">
+                <h2><i class="fas fa-stethoscope"></i> <span data-i18n="auditorTitle">Inspector y Auditor de Plausibilidad Física</span></h2>
+                <p data-i18n-html="auditorSubtitle">El cálculo terminó y arrojó un número. ¿Ese número tiene sentido en la realidad? Evaluá casos de estudio, diagnosticá violaciones termodinámicas y detectá errores de escala de factor $1000$.</p>
+            </div>
+
+            <div class="auditor-grid">
+                <!-- CONTROLS COLUMN -->
+                <div class="auditor-controls-panel">
+                    <div class="panel-card">
+                        <div class="card-title">
+                            <span><i class="fas fa-folder-open"></i> <span data-i18n="caseStudyCard">Caso de Estudio</span></span>
+                        </div>
+
+                        <!-- CASE SELECTOR -->
+                        <div class="form-group">
+                            <label for="auditor-case-select" data-i18n="selectCaseLabel">Seleccionar Caso Curado de Prueba:</label>
+                            <select id="auditor-case-select" class="form-select"></select>
+                        </div>
+
+                        <div id="auditor-case-description"></div>
+
+                        <!-- CONTEXT SETTINGS -->
+                        <div class="form-group">
+                            <label data-i18n="modelContextLabel">Contexto Físico del Modelo:</label>
+                            <div class="context-row-3">
+                                <input type="text" id="ctx-domain" class="form-input" placeholder="Dominio (ej: fluids)" data-i18n-placeholder="phDomain">
+                                <input type="text" id="ctx-system" class="form-input" placeholder="Sistema (ej: earth)" data-i18n-placeholder="phSystem">
+                                <input type="text" id="ctx-model" class="form-input" placeholder="Modelo (ej: incompressible)" data-i18n-placeholder="phModel">
+                            </div>
+                        </div>
+
+                        <!-- QUANTITIES TABLE -->
+                        <div class="form-group">
+                            <label data-i18n="quantitiesLabel">Magnitudes del Problema:</label>
+                            <div class="quantities-table-wrapper">
+                                <table class="quantities-table">
+                                    <thead>
+                                        <tr>
+                                            <th data-i18n="thVariable">Variable</th>
+                                            <th style="width: 100px;" data-i18n="thValue">Valor</th>
+                                            <th style="width: 75px;" data-i18n="thUnit">Unidad</th>
+                                            <th data-i18n="thType">Tipo</th>
+                                            <th style="width: 40px;"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="auditor-quantities-table-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 0.6rem;">
+                            <button type="button" id="btn-auditor-evaluate" class="btn-primary" style="flex: 1;">
+                                <i class="fas fa-play"></i> <span data-i18n="btnEvaluate">Auditar Plausibilidad</span>
+                            </button>
+                            <button type="button" id="btn-auditor-add-q" class="btn-secondary" title="Añadir magnitud personalizada" data-i18n-title="titleAddQ">
+                                <i class="fas fa-plus"></i> <span data-i18n="btnAddVar">Variable</span>
+                            </button>
+                            <button type="button" id="btn-auditor-reset" class="btn-secondary" title="Reiniciar variables" data-i18n-title="titleResetQ">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DIAGNOSTIC RESULTS COLUMN -->
+                <div class="auditor-results-panel">
+                    <div class="panel-card">
+                        <div class="card-title">
+                            <span><i class="fas fa-poll-h"></i> <span data-i18n="diagReportTitle">Informe de Diagnóstico Físico</span></span>
+                            <div id="auditor-summary-stats" class="summary-stats-pills"></div>
+                        </div>
+
+                        <div id="auditor-results-container">
+                            <p class="text-muted" data-i18n="waitingAudit">Esperando ejecución del auditor...</p>
+                        </div>
+
+                        <div id="auditor-log-scale-box"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             TAB 2: METAMORPHIC TESTING LAB
+             =============================================================== -->
+        <section id="tab-metamorphic" class="tab-panel">
+            <div class="section-header">
+                <h2><i class="fas fa-vial"></i> <span data-i18n="metaTitle">Metamorphic Testing Lab (Probing de Modelos)</span></h2>
+                <p data-i18n-html="metaSubtitle">Las pruebas unitarias tradicionales solo comprueban valores esperados predecibles. El <strong>Metamorphic Testing</strong> perturba las unidades de entrada (ej. $	ext{m} 
+ightarrow 	ext{mm}$) y verifica si la salida del modelo conserva estrictamente su significado físico invariable.</p>
+            </div>
+
+            <div class="meta-layout">
+                <div class="panel-card">
+                    <div class="card-title">
+                        <span><i class="fas fa-code"></i> <span data-i18n="metaModelCard">Modelo Computacional a Evaluar</span></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="meta-model-select" data-i18n="metaSelectLabel">Seleccionar Función Físico-Matemática:</label>
+                        <select id="meta-model-select" class="form-select">
+                            <option value="gravity_buggy">Ley de Gravitación de Newton (Constantes Hardcodeadas sin Unidades)</option>
+                            <option value="gravity_robust">Ley de Gravitación de Newton (Robusto con Normalización a SI)</option>
+                            <option value="bernoulli_buggy">Presión Dinámica de Bernoulli (Confunde km/h con m/s)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="metaCodeLabel">Código Fuente de la Función:</label>
+                        <pre id="meta-code-display" class="code-preview-box"></pre>
+                    </div>
+
+                    <button type="button" id="btn-meta-run" class="btn-primary" style="width: 100%;">
+                        <i class="fas fa-bolt"></i> <span data-i18n="btnRunMeta">Ejecutar Probing Metamórfico</span>
+                    </button>
+                </div>
+
+                <div class="panel-card">
+                    <div class="card-title">
+                        <span><i class="fas fa-microscope"></i> <span data-i18n="metaDiagCard">Diagnóstico de Invarianza Metamórfica</span></span>
+                    </div>
+
+                    <div id="meta-results-container"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             TAB 3: REGLAS Y PRINCIPIOS FÍSICOS
+             =============================================================== -->
+        <section id="tab-rules" class="tab-panel">
+            <div class="section-header">
+                <h2><i class="fas fa-balance-scale"></i> <span data-i18n="rulesTitle">Catálogo de Reglas y Límites Físicos</span></h2>
+                <p data-i18n="rulesSubtitle">Las leyes de la física establecen barreras infranqueables que ninguna simplificación matemática ni solver numérico puede violar sin perder validez física.</p>
+            </div>
+
+            <div id="rules-catalog-cards" class="rules-catalog-grid"></div>
+        </section>
+
+        <!-- ===============================================================
+             TAB 4: ESCALAS DE REFERENCIA
+             =============================================================== -->
+        <section id="tab-scales" class="tab-panel">
+            <div class="section-header">
+                <h2><i class="fas fa-ruler-combined"></i> <span data-i18n="scalesTitle">Compendio de Escalas de Referencia de la Naturaleza</span></h2>
+                <p data-i18n-html="scalesSubtitle">Valores canónicos y límites experimentales curados en astrofísica, biomecánica humana, hidráulica de planta, ciencia de materiales y termodinámica para chequeos logarítmicos de orden de magnitud ($OOM$).</p>
+            </div>
+
+            <div id="scales-catalog-container"></div>
+        </section>
+
+        <!-- ===============================================================
+             TAB 5: TERMINAL CLI INTERACTIVO
+             =============================================================== -->
+        <section id="tab-terminal" class="tab-panel">
+            <div class="section-header">
+                <h2><i class="fas fa-terminal"></i> <span data-i18n="termTitle">Terminal CLI de physics-sanity-check</span></h2>
+                <p data-i18n="termSubtitle">Ejecutá los comandos nativos de la CLI psc en tu navegador con respuesta instantánea y asistencia de diagnóstico.</p>
+            </div>
+
+            <div class="terminal-window">
+                <div class="terminal-titlebar">
+                    <div class="terminal-dots">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </div>
+                    <div class="terminal-title">psc-cli ~ bash — 80x24</div>
+                    <div></div>
+                </div>
+
+                <div id="terminal-output" class="terminal-body"></div>
+
+                <div class="terminal-input-row">
+                    <span class="term-prompt">$ psc</span>
+                    <input type="text" id="terminal-input" class="terminal-cli-input" placeholder="Escribí un comando (ej: demo, check case_efficiency_pump, cases, scales fluids, probe)..." data-i18n-placeholder="phTerminal" autocomplete="off" spellcheck="false">
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             TAB 6: MANIFIESTO Y TRATADO METODOLÓGICO
+             =============================================================== -->
+        <section id="tab-manifesto" class="tab-panel">
+            <article id="manifesto-es" class="theory-article">
+                <h2>Manifiesto: La Falacia de la Homogeneidad Dimensional sin Plausibilidad Física</h2>
+
+                <div class="theory-callout">
+                    <h4><i class="fas fa-exclamation-triangle"></i> El Principio Rector de physics-sanity-check</h4>
+                    <p><em>"Dimensionalmente correcto no significa físicamente razonable."</em> Un cálculo puede estar perfectamente equilibrado en unidades SI, resolver numéricamente sin errores de punto flotante y, sin embargo, describir un absurdo físico que destruiría una planta industrial o invalidaría una investigación científica.</p>
+                </div>
+
+                <h3>1. El Límite de los Solvers Dimensionales Convencionales</h3>
+                <p>Herramientas excelentes como SymPy, Pint o GNU Units verifican con precisión que $[M L T^{-2}] = [M L T^{-2}]$. Pero no poseen criterio semántico sobre el orden de magnitud ni sobre los límites de validez de las leyes naturales:</p>
+                <ul>
+                    <li>Una bomba centrífuga con una eficiencia calculada de $\eta = 1.38$ es dimensionalmente un número puro ($[1]$), pero viola directamente el Primer y Segundo Principio de la Termodinámica.</li>
+                    <li>Una presión absoluta de $-25 	ext{ kPa}$ es dimensionalmente $[M L^{-1} T^{-2}]$, pero en la materia ordinaria la presión absoluta no puede ser menor a $0 	ext{ Pa}$ (vacío cuántico/clásico).</li>
+                    <li>Un flujo con velocidad de $280 	ext{ m/s}$ en aire es dimensionalmente velocidad $[L T^{-1}]$, pero evaluado bajo un modelo incompresible produce errores intolerables al ignorar que $Ma = 0.82 \gg 0.3$.</li>
+                </ul>
+
+                <h3>2. Los Errores Típicos en la Práctica de Ingeniería de Planta</h3>
+                <p>En el trabajo cotidiano de ingeniería mecánica y de procesos en planta (como en la industria manufacturera y de piping), las fallas más comunes de cálculo surgen de:</p>
+                <ol>
+                    <li><strong>Confusión entre Presión Manométrica y Absoluta:</strong> Un manómetro en una línea de succión indica $-0.3 	ext{ bar}$. Si el ingeniero olvida sumar $1.013 	ext{ bar}_{atm}$, introduce un número negativo en ecuaciones de estado que conduce a densidades negativas o raíces cuadradas de números negativos.</li>
+                    <li><strong>Factores de Prefijo Métrico ($10^3$ y $10^6$):</strong> Confundir $	ext{mm}$ con $	ext{m}$ en el cálculo de momentos de inercia ($I \propto L^4$) multiplica el resultado por $10^{12}$. Confundir $	ext{Pa}$ con $	ext{MPa}$ produce tensiones que superan la resistencia de los enlaces atómicos de la materia.</li>
+                    <li><strong>Velocidades Erosivas y Golpe de Ariete:</strong> Forzar un caudal elevado en un diámetro insuficiente genera velocidades de $10-15 	ext{ m/s}$ en agua líquida. Aunque el cálculo hidráulico converja, en planta esto genera golpes de ariete destructivos (según la fórmula de Joukowsky $\Delta p = 
+ho c \Delta v$) que fracturan bridas y destruyen válvulas de retención.</li>
+                </ol>
+
+                <h3>3. Metamorphic Testing en Software de Simulación</h3>
+                <p>El <strong>Testing Metamórfico</strong> resuelve el problema del "oráculo de pruebas" (cuando no se conoce a priori el resultado exacto de una ecuación diferencial no lineal o simulación CFD compleja):</p>
+                <p>En lugar de verificar $f(x) == y_{esperado}$, se comprueba la relación entre entradas y salidas ante transformaciones morfológicas conocidas. Si una función física calcula la fuerza gravitatoria o la pérdida de carga, transformar la masa de $	ext{kg}$ a $	ext{g}$ y la distancia de $	ext{m}$ a $	ext{mm}$ no debe alterar el valor físico final resultante.</p>
+                <p>Si la salida cambia por un factor $10^6$, el test metamórfico detecta inequívocamente que la función contiene constantes con unidades implícitas hardcodeadas (como $g = 9.81$ o $G = 6.674 	imes 10^{-11}$) asumiendo unidades fijas sin convertir los argumentos de entrada.</p>
+            </article>
+
+            <article id="manifesto-en" class="theory-article" style="display: none;">
+                <h2>Manifesto: The Fallacy of Dimensional Homogeneity Without Physical Plausibility</h2>
+
+                <div class="theory-callout">
+                    <h4><i class="fas fa-exclamation-triangle"></i> The Core Principle of physics-sanity-check</h4>
+                    <p><em>"Dimensionally correct does not mean physically reasonable."</em> A calculation can be perfectly balanced in SI units, converge numerically without floating-point errors, and still describe a physical impossibility that would damage an industrial plant or invalidate scientific work.</p>
+                </div>
+
+                <h3>1. The Limit of Conventional Dimensional Solvers</h3>
+                <p>Tools like SymPy, Pint, or GNU Units accurately verify that $[M L T^{-2}] = [M L T^{-2}]$. However, they have no semantic judgment about orders of magnitude or the validity bounds of physical laws:</p>
+                <ul>
+                    <li>A centrifugal pump with a computed efficiency of $\eta = 1.38$ is dimensionally a pure number ($[1]$), yet it directly violates the First and Second Laws of Thermodynamics.</li>
+                    <li>An absolute pressure of $-25 	ext{ kPa}$ has dimensions $[M L^{-1} T^{-2}]$, yet in ordinary matter absolute pressure cannot fall below $0 	ext{ Pa}$ (perfect vacuum).</li>
+                    <li>An airflow at $280 	ext{ m/s}$ has valid velocity dimensions $[L T^{-1}]$, yet evaluating it under an incompressible model introduces severe errors by ignoring $Ma = 0.82 \gg 0.3$.</li>
+                </ul>
+
+                <h3>2. Common Failure Modes in Plant Engineering</h3>
+                <p>In everyday mechanical and process engineering (manufacturing and industrial piping), the most frequent calculation failures stem from:</p>
+                <ol>
+                    <li><strong>Gauge vs. Absolute Pressure Confusion:</strong> A gauge on a suction line reads $-0.3 	ext{ bar}$. Forgetting to add $1.013 	ext{ bar}_{atm}$ feeds a negative pressure into equations of state, causing negative densities or square roots of negative numbers.</li>
+                    <li><strong>Metric Prefix Factors ($10^3$ and $10^6$):</strong> Confusing $	ext{mm}$ with $	ext{m}$ when computing second moments of area ($I \propto L^4$) scales the result by $10^{12}$. Confusing $	ext{Pa}$ with $	ext{MPa}$ yields stresses exceeding the atomic cohesive strength of matter.</li>
+                    <li><strong>Erosive Velocities and Water Hammer:</strong> Forcing high flow through an undersized pipe yields liquid water velocities of $10-15 	ext{ m/s}$. Even if the hydraulic solver converges, real plants suffer destructive water hammer surges (Joukowsky equation $\Delta p = 
+ho c \Delta v$) that fracture flanges and check valves.</li>
+                </ol>
+
+                <h3>3. Metamorphic Testing in Simulation Software</h3>
+                <p><strong>Metamorphic Testing</strong> addresses the "test oracle problem" (when the exact analytical solution of a nonlinear PDE or complex CFD model is unknown a priori):</p>
+                <p>Instead of asserting $f(x) == y_{expected}$, it checks input-output relations under known unit transformations. If a physics routine computes gravitational force or head loss, converting mass from $	ext{kg}$ to $	ext{g}$ and distance from $	ext{m}$ to $	ext{mm}$ must leave the resulting physical quantity invariant.</p>
+                <p>If the output shifts by a factor of $10^6$, metamorphic testing conclusively exposes hardcoded constants with implicit units (such as $g = 9.81$ or $G = 6.674 	imes 10^{-11}$) that assume fixed input units without conversion.</p>
+            </article>
+        </section>
+
+    </main>
+
+    <!-- SITE FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <strong>physics-sanity-check</strong> — <span data-i18n="footerTagline">Auditor de Plausibilidad Física</span> (CC0 1.0 Universal).
+            </div>
+            <div class="footer-links">
+                <a href="https://github.com/lorenhey/physics-sanity-check" target="_blank"><i class="fab fa-github"></i> <span data-i18n="footerSource">Código Fuente</span></a>
+                <a href="https://github.com/lorenhey" target="_blank"><i class="fas fa-globe"></i> <span data-i18n="footerPortfolio">Portfolio</span></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="js/sanity-data.js"></script>
+    <script src="js/sanity-engine.js"></script>
+    <script src="js/log-scale-renderer.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

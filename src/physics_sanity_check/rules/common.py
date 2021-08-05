@@ -10,7 +10,7 @@ class EfficiencyBoundsRule(Rule):
 
     @property
     def description(self) -> str:
-        return "Checks if efficiency is between 0 and 1"
+        return "Verifica que la eficiencia esté entre 0 y 1 / Checks if efficiency is between 0 and 1"
 
     def evaluate(self, ctx: Context, quantities: Dict[str, PhysQuantity]) -> RuleResult:
         for name, q in quantities.items():
@@ -37,7 +37,7 @@ class AbsoluteTemperaturePositivityRule(Rule):
 
     @property
     def description(self) -> str:
-        return "Checks if absolute temperatures are >= 0 K"
+        return "Verifica que las temperaturas absolutas sean >= 0 K / Checks if absolute temperatures are >= 0 K"
 
     def evaluate(self, ctx: Context, quantities: Dict[str, PhysQuantity]) -> RuleResult:
         for name, q in quantities.items():
